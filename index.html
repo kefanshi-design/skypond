@@ -43,7 +43,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .hud{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;padding:16px max(2vw,14px);pointer-events:none;z-index:5}
 .hud>*{pointer-events:auto}
 .top{top:0;justify-content:space-between}
-.logo{font:700 18px/1 Unbounded,sans-serif;letter-spacing:.02em;display:flex;align-items:baseline;gap:10px;text-shadow:0 0 18px rgba(255,190,240,.25)}
+.logo{font:700 18px/1 Unbounded,sans-serif;letter-spacing:.02em;color:#ffe9f5;text-shadow:0 1px 10px rgba(40,18,60,.35)}
 .logo small{font:500 12px "Space Grotesk",system-ui,sans-serif;color:var(--dim);-webkit-text-fill-color:var(--dim)}
 .pill{display:flex;align-items:center;gap:9px;padding:9px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:14px;white-space:nowrap}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 0 transparent;transition:.3s}
@@ -83,8 +83,9 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .card{background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.1)),linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06))!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)!important}
 #intro .wrap{max-width:860px;width:100%;text-align:center}
 #intro h1{font:700 clamp(44px,9vw,104px)/1 Unbounded,sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
-#intro .sub{font-size:clamp(16px,2.2vw,19px);color:var(--dim);margin:0 0 34px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(44px,7vh,72px);text-align:left}
+#intro .sub{font-size:clamp(16px,2.2vw,19px);color:var(--dim);margin:0 0 var(--gap)}
+#intro{--gap:clamp(52px,8vh,84px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:var(--gap);text-align:left}
 .card{padding:18px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
 .card svg{width:100%;height:84px;display:block;margin-bottom:24px}
 .card h3{margin:0 0 8px;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
@@ -92,7 +93,10 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .go{min-height:56px;padding:0 34px;border-radius:99px;border:0;background:var(--pearl);color:#25143a;font:700 17px "Space Grotesk",system-ui,sans-serif;box-shadow:0 10px 40px rgba(220,170,255,.35),inset 0 1px 0 #fff;transition:transform .2s}
 .go:hover{transform:translateY(-2px)}
 .go[disabled]{opacity:.6;cursor:wait;transform:none}
-.note{font-size:13px;color:var(--dim);margin-top:16px}
+.note{font-size:13px;line-height:1.6;color:var(--dim);margin:16px 0 0}
+.credit{font-size:13px;line-height:1.6;color:rgba(255,255,255,.8);margin:0;text-shadow:0 1px 14px rgba(40,20,90,.6)}
+.credit a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.credit a:hover{color:#ffe0f1}
 .err{color:#ffb3c1;margin-top:14px;font-size:14px;min-height:1em}
 @media(max-width:640px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;row-gap:6px;align-items:start;padding:14px}.card svg{height:56px;margin:0;grid-row:1/3;align-self:center}.card h3,.card p{grid-column:2}.card h3{font-size:17px;margin:0}.logo small{display:none}.chip{font-size:12px}.pill{font-size:13px;padding:8px 12px}}
 
@@ -139,7 +143,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <div id="stage"><canvas id="gl"></canvas><video id="video" playsinline muted></video></div>
 
 <div class="hud top">
-  <div class="logo"><span class="chrome">SKYPOND</span><small>goldfish in the air</small></div>
+  <div class="logo">SKYPOND</div>
   <div class="pill" id="pill" data-m="idle"><i></i><span id="status">Raise a hand to begin</span></div>
   <div class="right">
     <button class="btn icon" id="shutter" aria-label="Take snapshot" title="Take snapshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
@@ -194,6 +198,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     <button class="go" id="start">Turn on camera</button>
     <div class="err" id="err"></div>
     <p class="note">Everything runs in your browser. Nothing is uploaded.<br>The first launch downloads a few MB hand-tracking model.</p>
+    <p class="credit">Design by <a href="https://www.kefanshi.com" target="_blank" rel="noopener">Kefan Shi</a></p>
   </div>
 </section>
 
