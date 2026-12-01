@@ -61,6 +61,34 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .chip b{color:var(--ink);font-weight:500}
 .chip svg{width:16px;height:16px;flex:none}
 
+/* how-to guide (mobile): shows centered, then folds into the index button */
+#guide{position:fixed;left:50%;top:50%;z-index:8;width:min(340px,calc(100vw - 40px));padding:6px;border-radius:24px;background:rgba(22,14,34,.68);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .25s ease;display:none;cursor:pointer}
+#guide.in{animation:guideIn .4s ease-out}
+#guide.min{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(.08);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .3s ease .42s}
+@keyframes guideIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}}
+#guide .row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:center;padding:13px 14px}
+#guide .row+.row{border-top:1px solid rgba(255,255,255,.1)}
+#guide .ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+#guide .ic svg{width:20px;height:20px}
+#guide b{display:block;font-size:16px;font-weight:600;color:#fff;line-height:1.3}
+#guide span{font-size:14px;color:var(--dim)}
+#guideBtn{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;padding:0;border-radius:50%;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);place-items:center;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1);display:none}
+#guideBtn svg{width:20px;height:20px}
+#guideBtn.on{opacity:1;transform:none;pointer-events:auto}
+#guideBtn.on::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--pink);animation:ping 1s ease-out 1 forwards;opacity:0}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
+@media(max-width:640px){
+  .logo,.hud.bottom{display:none}
+  #guide{display:block}#guideBtn{display:grid}
+  .pill{min-width:0;max-width:calc(100vw - 140px)}
+  #status{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #openGal{width:44px;padding:0;position:relative}
+  #openGal span:not(.n){display:none}
+  #openGal .n{position:absolute;top:-5px;right:-5px;font-size:10px;padding:1px 5px}
+}
+.intro-on #guide,.intro-on #guideBtn{display:none!important}
+@media(prefers-reduced-motion:reduce){#guide,#guide.min,#guideBtn{transition:opacity .2s}#guide.in{animation:none}}
+
 /* fist ring */
 #ring{position:fixed;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;z-index:6;pointer-events:none;opacity:0;transition:opacity .15s;
   background:conic-gradient(#fff calc(var(--p,0)*1turn),rgba(255,255,255,.12) 0);
@@ -155,6 +183,13 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   <div class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 9c2-3 3.5-3 5 0s3 3 5 0 2.5-2 3 0"/></svg><b>One index finger</b>swipe</div>
   <div class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="8" r="3"/><circle cx="11" cy="8" r="3"/></svg><b>Two fists</b>auto snapshot</div>
 </div>
+
+<div id="guide" role="dialog" aria-label="How to play">
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="3.5" cy="18" r="1.6" fill="currentColor"/><circle cx="20.5" cy="6" r="1.6" fill="currentColor"/></svg></div><div><b>Two index fingers</b><span>Touch, then pull apart</span></div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14c3-5 5-5 7.5 0s4.5 5 7.5 0 3.5-3 5-1"/></svg></div><div><b>One index finger</b><span>Swipe to call the goldfish</span></div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7.5" width="8" height="9" rx="3"/><rect x="13" y="7.5" width="8" height="9" rx="3"/></svg></div><div><b>Two fists</b><span>Hold to take a snapshot</span></div></div>
+</div>
+<button id="guideBtn" aria-label="Show gestures" title="Gestures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.2" fill="currentColor"/></svg></button>
 
 <div id="ring"></div>
 <div id="flash"></div>
@@ -662,6 +697,7 @@ async function start(){
     school.fish=[]; school.energy=0; school.anchor=null; S.tip=S.tipPrev=null; S.inj=null;
     removeEventListener('pointermove',onIntroPointer);
     $('#intro').remove(); document.body.classList.remove('intro-on');
+    if(matchMedia('(max-width:640px)').matches) showGuide(true); else { guide.classList.add('min'); gBtn.classList.add('on'); }
     if(SIM) setupSim(); else { btn.textContent='Loading hand model…'; loadModel(); }
   }catch(e){
     console.error(e); btn.disabled=false; btn.textContent='Try again';
@@ -697,6 +733,24 @@ function setupSim(){
   window.__sim={set:(h)=>{simHands=h;},fakeHand};
   upd();
 }
+
+/* ---------------- gesture guide (mobile) ---------------- */
+const guide=$('#guide'), gBtn=$('#guideBtn'); let gT;
+function foldGuide(){
+  clearTimeout(gT); if(guide.classList.contains('min')) return;
+  const r=gBtn.getBoundingClientRect();
+  guide.style.setProperty('--dx',(r.left+r.width/2-innerWidth/2)+'px');
+  guide.style.setProperty('--dy',(r.top+r.height/2-innerHeight/2)+'px');
+  guide.classList.remove('in'); guide.classList.add('min');
+  setTimeout(()=>gBtn.classList.add('on'),520);
+}
+function showGuide(first){
+  clearTimeout(gT); gBtn.classList.remove('on');
+  guide.classList.remove('min'); if(first) guide.classList.add('in');
+  gT=setTimeout(foldGuide,first?2000:3500);
+}
+gBtn.addEventListener('click',()=>showGuide(false));
+guide.addEventListener('click',foldGuide);
 
 /* ---------------- gallery ---------------- */
 let shots=[], selecting=false, sel=new Set(), lbIdx=-1, cfAction=null;
@@ -748,7 +802,7 @@ async function dlMany(list){
 const ICON_DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
 const ICON_RM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V4h4v3m-7 0 1 13h8l1-13"/></svg>';
 function renderGal(){
-  $('#galN').textContent=shots.length; $('#galCnt').textContent=`${shots.length}/${MAX_SHOTS}`;
+  $('#galN').textContent=shots.length; $('#galN').hidden=!shots.length; $('#galCnt').textContent=`${shots.length}/${MAX_SHOTS}`;
   $('#gal').classList.toggle('selecting',selecting);
   const list=shots.slice().reverse();
   $('#grid').innerHTML = list.length ? list.map(s=>`<figure class="shot${sel.has(s.id)?' on':''}" data-id="${s.id}" tabindex="0">
